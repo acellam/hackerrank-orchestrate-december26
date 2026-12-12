@@ -1,10 +1,12 @@
 import sqlite3
 from contextlib import closing
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from typing import List, Optional, Union
+
+from cutoff import is_on_or_before_cutoff, validate_as_of
 
 
 DEFAULT_VIDEO_SEGMENTS_DB = (
@@ -34,8 +36,7 @@ def load_video_segments(
 ) -> List[VideoSegmentRecord]:
     if not delivery_id.strip():
         raise ValueError("delivery_id must not be empty")
-    if not isinstance(as_of, date) or isinstance(as_of, datetime):
-        raise TypeError("as_of must be a date")
+    validate_as_of(as_of)
 
     with closing(sqlite3.connect(str(database_path))) as connection:
         connection.row_factory = sqlite3.Row
@@ -46,10 +47,9 @@ def load_video_segments(
                    cta_clicks, reported_on
             FROM video_segment_metrics
             WHERE delivery_id = ?
-              AND reported_on <= ?
             ORDER BY segment_start_ms, segment_end_ms, segment_report_id
             """,
-            (delivery_id, as_of.isoformat()),
+            (delivery_id,),
         ).fetchall()
 
     segments = []
@@ -74,4 +74,8 @@ def load_video_segments(
                 reported_on=date.fromisoformat(row["reported_on"]),
             )
         )
-    return segments
+    return [
+        segment
+        for segment in segments
+        if is_on_or_before_cutoff(segment.reported_on, as_of)
+    ]

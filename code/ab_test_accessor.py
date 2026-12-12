@@ -1,9 +1,11 @@
 import sqlite3
 from contextlib import closing
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 from typing import List, Union
+
+from cutoff import is_on_or_before_cutoff, validate_as_of
 
 
 DEFAULT_AB_TESTS_DB = (
@@ -29,8 +31,7 @@ def load_comparison_arms(
 ) -> List[ABTestRecord]:
     if not comparison_id.strip():
         raise ValueError("comparison_id must not be empty")
-    if not isinstance(as_of, date) or isinstance(as_of, datetime):
-        raise TypeError("as_of must be a date")
+    validate_as_of(as_of)
 
     with closing(sqlite3.connect(str(database_path))) as connection:
         connection.row_factory = sqlite3.Row
@@ -40,13 +41,12 @@ def load_comparison_arms(
                    changed_element, held_fixed, reported_on
             FROM ab_tests
             WHERE comparison_id = ?
-              AND reported_on <= ?
             ORDER BY arm_id, delivery_id
             """,
-            (comparison_id, as_of.isoformat()),
+            (comparison_id,),
         ).fetchall()
 
-    return [
+    comparisons = [
         ABTestRecord(
             comparison_id=row["comparison_id"],
             arm_id=row["arm_id"],
@@ -57,4 +57,9 @@ def load_comparison_arms(
             reported_on=date.fromisoformat(row["reported_on"]),
         )
         for row in rows
+    ]
+    return [
+        comparison
+        for comparison in comparisons
+        if is_on_or_before_cutoff(comparison.reported_on, as_of)
     ]

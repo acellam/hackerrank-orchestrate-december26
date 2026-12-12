@@ -1,10 +1,12 @@
 import sqlite3
 from contextlib import closing
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date
 from decimal import Decimal
 from pathlib import Path
 from typing import List, Optional, Union
+
+from cutoff import is_on_or_before_cutoff, validate_as_of
 
 
 DEFAULT_DELIVERY_DB = (
@@ -35,8 +37,7 @@ def load_deliveries(
         raise ValueError("scope_id must not be empty")
     if not ad_id.strip():
         raise ValueError("ad_id must not be empty")
-    if not isinstance(as_of, date) or isinstance(as_of, datetime):
-        raise TypeError("as_of must be a date")
+    validate_as_of(as_of)
 
     with closing(sqlite3.connect(str(database_path))) as connection:
         connection.row_factory = sqlite3.Row
@@ -47,13 +48,12 @@ def load_deliveries(
             FROM delivery_report
             WHERE scope_id = ?
               AND ad_id = ?
-              AND delivery_date <= ?
             ORDER BY delivery_date, delivery_id
             """,
-            (scope_id, ad_id, as_of.isoformat()),
+            (scope_id, ad_id),
         ).fetchall()
 
-    return [
+    deliveries = [
         DeliveryRecord(
             delivery_id=row["delivery_id"],
             scope_id=row["scope_id"],
@@ -66,4 +66,9 @@ def load_deliveries(
             ad_id=row["ad_id"],
         )
         for row in rows
+    ]
+    return [
+        delivery
+        for delivery in deliveries
+        if is_on_or_before_cutoff(delivery.delivery_date, as_of)
     ]

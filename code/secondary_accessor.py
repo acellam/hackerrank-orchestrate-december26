@@ -1,9 +1,11 @@
 import sqlite3
 from contextlib import closing
 from dataclasses import dataclass
-from datetime import date, datetime
+from datetime import date
 from pathlib import Path
 from typing import List, Optional, Union
+
+from cutoff import is_on_or_before_cutoff, is_pending_record, validate_as_of
 
 
 DEFAULT_SECONDARY_DB = (
@@ -31,8 +33,7 @@ def load_secondary_reports(
 ) -> List[SecondaryReport]:
     if not delivery_id.strip():
         raise ValueError("delivery_id must not be empty")
-    if not isinstance(as_of, date) or isinstance(as_of, datetime):
-        raise TypeError("as_of must be a date")
+    validate_as_of(as_of)
 
     with closing(sqlite3.connect(str(database_path))) as connection:
         connection.row_factory = sqlite3.Row
@@ -42,10 +43,9 @@ def load_secondary_reports(
                    window_days, reported_on, settles_on
             FROM secondary_reports
             WHERE delivery_id = ?
-              AND reported_on <= ?
             ORDER BY reported_on, report_id
             """,
-            (delivery_id, as_of.isoformat()),
+            (delivery_id,),
         ).fetchall()
 
     reports = []
@@ -57,9 +57,8 @@ def load_secondary_reports(
             else None
         )
         numerator = row["numerator"]
-        pending = numerator is None or (
-            settles_on is not None and settles_on > as_of
-        )
+        if not is_on_or_before_cutoff(reported_on, as_of):
+            continue
         reports.append(
             SecondaryReport(
                 report_id=row["report_id"],
@@ -70,7 +69,11 @@ def load_secondary_reports(
                 window_days=row["window_days"],
                 reported_on=reported_on,
                 settles_on=settles_on,
-                status="pending" if pending else "confirmed",
+                status=(
+                    "pending"
+                    if is_pending_record(numerator, settles_on, as_of)
+                    else "confirmed"
+                ),
             )
         )
     return reports

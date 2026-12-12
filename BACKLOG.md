@@ -31,7 +31,7 @@ so each accessor ships with focused tests against the real dataset files.
 
 | # | Feature | Branch | Status |
 | --- | --- | --- | --- |
-| 2.1 | `as_of` cutoff filter: a single shared rule that excludes reports published after the cutoff and treats unsettled records (`settles_on` after cutoff, NULL counts) as pending | `feat/as-of-cutoff` | todo |
+| 2.1 | `as_of` cutoff filter: a single shared rule that excludes reports published after the cutoff and treats unsettled records (`settles_on` after cutoff, NULL counts) as pending | `feat/as-of-cutoff` | done |
 | 2.2 | Evidence ledger: collect every report, comparison, and creative ID the agent uses, with a note on what each supports, to back `evidence_refs_json` | `feat/evidence-ledger` | todo |
 | 2.3 | Peer benchmark gate: allow peer-ad performance as a benchmark only when goal, audience, and measurement window are comparable | `feat/peer-benchmark-gate` | todo |
 
