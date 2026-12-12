@@ -83,6 +83,17 @@ so each accessor ships with focused tests against the real dataset files.
 | 7.2 | Usage report: generate [code/evaluation/usage_report.md](./code/evaluation/usage_report.md) from the final full run — totals, per-request averages, estimated costs, and per-model breakdowns | `feat/usage-report` | todo |
 | 7.3 | Submission packaging: assemble `code.zip` (code, evaluation verdicts, scored traces, usage report) and verify no secrets or untracked artifacts leak in, per [SUBMISSION.md](./SUBMISSION.md) | `chore/submission-packaging` | todo |
 
+## Maintenance — Python modularization
+
+Keep behavior and the documented `python3 code/main.py` entry point unchanged. Each refactor
+updates dependent imports and runs the existing tests against the real dataset.
+
+| # | Task | Branch | Status |
+| --- | --- | --- | --- |
+| M.1 | Group cutoff, evidence ledger, and peer benchmark policy in an evidence package | `refactor/evidence-package` | todo |
+| M.2 | Group dataset loaders, accessors, and media resolver in a data-access package; preserve dataset paths | `refactor/data-access-package` | todo |
+| M.3 | Move tests into a dedicated test package and document the test command | `refactor/test-layout` | todo |
+
 ## Dependency order
 
 1. Epic 1 accessors unblock everything; 1.1–1.4 first, then the report accessors.
@@ -90,6 +101,7 @@ so each accessor ships with focused tests against the real dataset files.
 3. Epic 3 before Epic 4 planning; 4.3 (allocation) before 5.1–5.3 (output contract).
 4. Epic 6 evaluator can start from the sample data (6.5) in parallel once 5.1–5.2 exist.
 5. Epic 7 lands last, after the final full run (5.4) that produces the submitted `output.csv`.
+6. Complete maintenance tasks M.1–M.3 in order before further feature development.
 
 ## Working agreement reminders
 
