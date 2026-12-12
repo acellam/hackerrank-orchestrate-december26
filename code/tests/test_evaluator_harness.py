@@ -6,7 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 
 from data_access.request_loader import load_marketing_requests
-from evaluation.main import evaluate_output
+from evaluation.main import check_evidence_references, evaluate_output
 from output.writer import OutputRecord, write_output_csv
 
 
@@ -46,6 +46,17 @@ class EvaluatorHarnessTests(unittest.TestCase):
                 request.case_id for request in self.requests
             })
             self.assertTrue(all(item.verdict == "pass" for item in verdicts))
+
+    def test_evidence_references_must_exist_for_case_cutoff(self):
+        request = self.requests[0]
+        known = check_evidence_references(
+            request, [{"source_id": request.case_id, "detail": "Case budget"}]
+        )
+        self.assertEqual(known, [])
+        unknown = check_evidence_references(
+            request, [{"source_id": "not-a-retrieved-record", "detail": "Unknown"}]
+        )
+        self.assertEqual(unknown, ["not-a-retrieved-record"])
 
 
 if __name__ == "__main__":

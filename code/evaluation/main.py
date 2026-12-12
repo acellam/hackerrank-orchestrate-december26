@@ -5,6 +5,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Iterable, List, Union
 
+from agent.tools import load_case_evidence
 from data_access.request_loader import RequestRecord
 from output.validation import validate_output_csv
 
@@ -14,6 +15,29 @@ class EvaluationVerdict:
     case_id: str
     verdict: str
     reason: str
+
+
+def check_evidence_references(request: RequestRecord, references: List[dict]) -> List[str]:
+    """Reject evidence IDs that were not retrieved for this case at its cutoff."""
+    evidence = load_case_evidence(request)
+    allowed = (
+        {request.case_id, evidence.brief.campaign_id}
+        | {item.scope_id for item in evidence.scopes}
+        | {item.ad_id for item in evidence.ads}
+        | {item.delivery_id for item in evidence.deliveries}
+        | {item.report_id for item in evidence.outcomes}
+        | {item.report_id for item in evidence.secondary_reports}
+        | {item.limit_id for item in evidence.limits}
+        | {item.comparison_id for item in evidence.comparisons}
+        | {item.segment_report_id for item in evidence.video_segments}
+    )
+    unknown = sorted({
+        reference.get("source_id")
+        for reference in references
+        if not isinstance(reference.get("source_id"), str)
+        or reference["source_id"] not in allowed
+    })
+    return unknown
 
 
 def evaluate_output(
@@ -51,6 +75,15 @@ def evaluate_output(
                 verdict = "fail"
                 reason = "Evidence: no evidence references support the recommendation."
             else:
+                unknown_refs = check_evidence_references(request, evidence_refs)
+                if unknown_refs:
+                    verdict = "fail"
+                    reason = (
+                        "Evidence: references were not retrieved for this case "
+                        "and cutoff: {}"
+                    ).format(", ".join(str(item) for item in unknown_refs))
+                    verdicts.append(EvaluationVerdict(row["case_id"], verdict, reason))
+                    continue
                 secondary_limit_checks = [
                     metric["secondary"]["meets_limit"]
                     for metric in decision_metrics
