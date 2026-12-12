@@ -7,6 +7,7 @@ from pathlib import Path
 
 from data_access.request_loader import load_marketing_requests
 from evaluation.main import check_evidence_references, evaluate_output
+from evaluation.usage import UsageTracker, write_usage_report
 from output.writer import OutputRecord, write_output_csv
 
 
@@ -57,6 +58,23 @@ class EvaluatorHarnessTests(unittest.TestCase):
             request, [{"source_id": "not-a-retrieved-record", "detail": "Unknown"}]
         )
         self.assertEqual(unknown, ["not-a-retrieved-record"])
+
+    def test_usage_report_records_totals_and_per_request_averages(self):
+        with tempfile.TemporaryDirectory() as directory:
+            report = Path(directory) / "usage_report.md"
+            tracker = UsageTracker()
+            tracker.record("provider", "model-a", 100, 25)
+            tracker.record("provider", "model-a", 50, 25)
+            write_usage_report(
+                tracker,
+                2,
+                report,
+                {"model-a": Decimal("0.02")},
+            )
+            text = report.read_text(encoding="utf-8")
+            self.assertIn("- Model calls: 2", text)
+            self.assertIn("- Total tokens: 200", text)
+            self.assertIn("- Average tokens/request: 100.00", text)
 
 
 if __name__ == "__main__":
