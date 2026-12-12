@@ -17,7 +17,7 @@ so each accessor ships with focused tests against the real dataset files.
 | --- | --- | --- | --- |
 | 1.1 | Request loader: parse `marketing_requests.csv` and `sample_marketing_requests.csv` into typed request records (`case_id`, `campaign_id`, `question`, `as_of`, `decision_deadline`, `budget_usd`, objective and secondary-limit fields) | `feat/request-loader` | done |
 | 1.2 | Campaign brief loader: resolve `campaign_id` to its Markdown brief in `dataset/campaign_briefs/` and extract goal, audience, qualifying outcome, budget, and deadline | `feat/brief-loader` | done |
-| 1.3 | Scope accessor: query `case_scopes.sqlite` by `case_id`, exposing eligibility, `max_spend_usd`, and delivery dimensions per `scope_id` | `feat/scope-accessor` | todo |
+| 1.3 | Scope accessor: query `case_scopes.sqlite` by `case_id`, exposing eligibility, `max_spend_usd`, and delivery dimensions per `scope_id` | `feat/scope-accessor` | done |
 | 1.4 | Ad catalog accessor: query `ads.sqlite` for campaign and peer ads (`ad_source`), copy, CTA, brand, and `media_path` | `feat/ad-catalog-accessor` | todo |
 | 1.5 | Ad limits accessor: query `ad_limits.sqlite` by scope and ad, honoring `effective_on`/`reported_on` against the request cutoff | `feat/ad-limits-accessor` | todo |
 | 1.6 | Delivery accessor: query `delivery_report.sqlite` by scope and ad with date filtering (impressions, clicks, interactions, video starts, spend) | `feat/delivery-accessor` | todo |
