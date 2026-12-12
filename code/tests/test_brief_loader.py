@@ -6,7 +6,7 @@ from data_access.brief_loader import load_campaign_brief
 from data_access.request_loader import load_marketing_requests
 
 
-REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 
 
 class BriefLoaderTests(unittest.TestCase):

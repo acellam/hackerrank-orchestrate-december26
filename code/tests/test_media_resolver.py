@@ -6,7 +6,7 @@ from data_access.ad_catalog_accessor import load_ads_for_campaign
 from data_access.media_resolver import resolve_media_paths
 
 
-REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 
 
 class MediaResolverTests(unittest.TestCase):

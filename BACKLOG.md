@@ -92,7 +92,7 @@ updates dependent imports and runs the existing tests against the real dataset.
 | --- | --- | --- | --- |
 | M.1 | Group cutoff, evidence ledger, and peer benchmark policy in an evidence package | `refactor/evidence-package` | done |
 | M.2 | Group dataset loaders, accessors, and media resolver in a data-access package; preserve dataset paths | `refactor/data-access-package` | done |
-| M.3 | Move tests into a dedicated test package and document the test command | `refactor/test-layout` | todo |
+| M.3 | Move tests into a dedicated test package and document the test command | `refactor/test-layout` | done |
 
 ## Dependency order
 

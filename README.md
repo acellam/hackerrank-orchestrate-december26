@@ -35,6 +35,14 @@ After implementing the Python starter, run it with the command below.
 python3 code/main.py
 ```
 
+The Python code is grouped by responsibility: `code/data_access/` loads the dataset,
+`code/evidence/` contains evidence and cutoff policies, `code/metrics/` computes metrics,
+and `code/tests/` contains the tests. Run the tests from the repository root with:
+
+```bash
+python3 -m unittest discover -s code -p 'test_*.py'
+```
+
 The blank template at [`dataset/output.csv`](./dataset/output.csv) shows the required header. Submit the `output.csv` generated at the repository root.
 
 ---

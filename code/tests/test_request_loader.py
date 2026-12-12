@@ -8,7 +8,7 @@ from pathlib import Path
 from data_access.request_loader import REQUEST_FIELDS, load_marketing_requests
 
 
-REPOSITORY_ROOT = Path(__file__).resolve().parents[1]
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 
 
 def valid_request_row():
