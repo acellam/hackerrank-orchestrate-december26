@@ -1,5 +1,19 @@
 # HackerRank Orchestrate · December 2026
 
+## Coding workflow
+
+These rules apply to every change in this repository:
+
+- Start work only from a dedicated feature branch; never make implementation or bug-fix changes directly on `main`.
+- Keep branches focused on one small feature or bug fix. Split large work into independently testable changes.
+- Before starting a branch, check `git status` and preserve unrelated work.
+- Use established Conventional Commit prefixes for commit subjects, such as `feat:`, `fix:`, `docs:`, `test:`, `chore:`, or `refactor:`.
+- A feature is complete only when its focused tests pass and the change satisfies the relevant business requirements.
+- Commit each complete, passing feature as an atomic commit with a clear subject. Do not leave passing work uncommitted.
+- Rebase the completed feature branch onto the latest `main`, resolve conflicts, rerun the focused validation on the rebased branch, and sync `main` with the remote before merging or fast-forwarding the feature.
+- When merging the branch into `main`, prefer a fast-forward merge only when the main branch history has not diverged. Otherwise, rebase the feature branch first and repeat its validation.
+- Never force-push shared branches. If a remote is unavailable, report the sync blocker rather than claiming the repositories are synchronized.
+
 ## Start here
 
 1. Read the [problem statement](problem_statement.md) for the task. Use the published [output contract](problem_statement.md#required-output) and [tool and evaluator requirements](problem_statement.md#what-you-need-to-build) when implementing or checking a run.
