@@ -3,6 +3,7 @@ import unittest
 from decimal import Decimal
 from pathlib import Path
 
+from agent.processor import process_request
 from agent.full_run import load_output_cache, run_full_requests
 from data_access.request_loader import load_marketing_requests
 from output.validation import validate_output_csv
@@ -90,6 +91,12 @@ class FullRunTests(unittest.TestCase):
                 {self.requests[0].case_id, self.requests[1].case_id},
             )
             self.assertFalse(output.exists())
+
+    def test_processor_returns_a_contract_record_for_a_real_sample(self):
+        record = process_request(self.requests[0])
+        self.assertEqual(record.case_id, self.requests[0].case_id)
+        self.assertIsInstance(record.allocations, list)
+        self.assertTrue(record.rationale)
 
     def test_rejects_wrong_case_and_invalid_batch_size(self):
         wrong = self.record(self.requests[0])

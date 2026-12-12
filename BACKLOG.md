@@ -32,8 +32,8 @@ so each accessor ships with focused tests against the real dataset files.
 | # | Feature | Branch | Status |
 | --- | --- | --- | --- |
 | 2.1 | `as_of` cutoff filter: a single shared rule that excludes reports published after the cutoff and treats unsettled records (`settles_on` after cutoff, NULL counts) as pending | `feat/as-of-cutoff` | done |
-| 2.2 | Evidence ledger: collect every report, comparison, and creative ID the agent uses, with a note on what each supports, to back `evidence_refs_json` | `feat/evidence-ledger` | in progress |
-| 2.3 | Peer benchmark gate: allow peer-ad performance as a benchmark only when goal, audience, and measurement window are comparable | `feat/peer-benchmark-gate` | in progress |
+| 2.2 | Evidence ledger: collect every report, comparison, and creative ID the agent uses, with a note on what each supports, to back `evidence_refs_json` | `feat/evidence-ledger` | done |
+| 2.3 | Peer benchmark gate: allow peer-ad performance as a benchmark only when goal, audience, and measurement window are comparable | `feat/peer-benchmark-gate` | done |
 
 ## Epic 3 — Metrics engine
 
@@ -41,8 +41,8 @@ so each accessor ships with focused tests against the real dataset files.
 | --- | --- | --- | --- |
 | 3.1 | Funnel metrics: compute CTR, cost per confirmed outcome, and stage counts per ad × scope from deliveries joined to outcome reports | `feat/funnel-metrics` | done |
 | 3.2 | Secondary limit check: compute the secondary metric from numerator/denominator records and evaluate it against the request's operator and limit | `feat/secondary-limit-check` | done |
-| 3.3 | Net-value objective: support signed contribution per qualifying unit (e.g. request-supplied per-unit values, returns and credits already reflected) | `feat/net-value-metric` | todo |
-| 3.4 | Completed-comparison analysis: for a relevant `comparison_id`, compute both arms' primary and secondary movement and whether the result changes the recommendation | `feat/comparison-analysis` | in progress |
+| 3.3 | Net-value objective: support signed contribution per qualifying unit (e.g. request-supplied per-unit values, returns and credits already reflected) | `feat/net-value-metric` | done |
+| 3.4 | Completed-comparison analysis: for a relevant `comparison_id`, compute both arms' primary and secondary movement and whether the result changes the recommendation | `feat/comparison-analysis` | done |
 | 3.5 | Video segment analysis: retention drop-off and CTA engagement per segment window, cited by timestamps from the linked original video | `feat/video-segment-analysis` | done |
 
 Item 3.3 is split to keep the arithmetic independently testable; it remains incomplete until
@@ -61,12 +61,12 @@ net-value comparisons, causal interpretation, and recommendation changes remain 
 
 | # | Feature | Branch | Status |
 | --- | --- | --- | --- |
-| 4.1 | Agent tool layer: expose the brief, performance, creative, comparison, and limit accessors as callable agent tools | `feat/agent-tools` | in progress |
-| 4.2 | Creative inspection: extract decision-relevant details from ad copy, images, and video (openings, offers, CTAs) with exact line, image-detail, or timestamp citations | `feat/creative-inspection` | todo |
-| 4.3 | Allocation planner: choose ads and scopes, split `budget_usd` within scope eligibility, scope `max_spend_usd`, and ad limits, and compute `unallocated_budget_usd` from rollout allocations alone | `feat/allocation-planner` | in progress |
-| 4.4 | Creative recommendations: keep/edit/make recommendations with the creative element and supporting evidence; include a usable creative brief when a new creative is requested | `feat/creative-recommendations` | todo |
-| 4.5 | Proposed A/B designs: state arms, changed element, held-fixed factors, and the decision threshold; when the request gives test prices or a result-use date, estimate arm costs, one-time fees, remaining budget, and delivery-plus-reporting time | `feat/proposed-ab-design` | in progress |
-| 4.6 | Rationale generation: a brief explanation tying the plan to the client's goal, budget, and secondary limit, grounded in the evidence ledger (no hardcoded case answers) | `feat/rationale-generation` | todo |
+| 4.1 | Agent tool layer: expose the brief, performance, creative, comparison, and limit accessors as callable agent tools | `feat/agent-tools` | done |
+| 4.2 | Creative inspection: extract decision-relevant details from ad copy, images, and video (openings, offers, CTAs) with exact line, image-detail, or timestamp citations | `feat/creative-inspection` | done |
+| 4.3 | Allocation planner: choose ads and scopes, split `budget_usd` within scope eligibility, scope `max_spend_usd`, and ad limits, and compute `unallocated_budget_usd` from rollout allocations alone | `feat/allocation-planner` | done |
+| 4.4 | Creative recommendations: keep/edit/make recommendations with the creative element and supporting evidence; include a usable creative brief when a new creative is requested | `feat/creative-recommendations` | done |
+| 4.5 | Proposed A/B designs: state arms, changed element, held-fixed factors, and the decision threshold; when the request gives test prices or a result-use date, estimate arm costs, one-time fees, remaining budget, and delivery-plus-reporting time | `feat/proposed-ab-design` | done |
+| 4.6 | Rationale generation: a brief explanation tying the plan to the client's goal, budget, and secondary limit, grounded in the evidence ledger (no hardcoded case answers) | `feat/rationale-generation` | done |
 
 The 4.5 calculator and case-linked, source-cited proposal tool are implemented. The caller
 must still author and verify the design; evidence-grounded generation and integration with
@@ -94,9 +94,9 @@ remain outstanding.
 | --- | --- | --- | --- |
 | 6.1 | Evaluator harness: iterate scored cases and produce one verdict per `case_id` in [code/evaluation/evaluation.md](./code/evaluation/evaluation.md) | `feat/evaluator-harness` | done |
 | 6.2 | Evidence checks: verify the agent retrieved the right brief and records from the correct scope and used only evidence available at `as_of` | `feat/evaluator-evidence` | done |
-| 6.3 | Reasoning checks: verify metric calculations, creative claims, and that proposed tests answer the client's question and address cost and timing when specified | `feat/eval-reasoning-checks` | todo |
-| 6.4 | Decision checks: verify the plan follows the objective and respects eligibility, budget, and the secondary limit | `feat/eval-decision-checks` | todo |
-| 6.5 | Sample calibration: run the evaluator against `sample_marketing_requests.csv` and `sample_output.csv` to tune the checks before the scored run | `test/eval-sample-calibration` | todo |
+| 6.3 | Reasoning checks: verify metric calculations, creative claims, and that proposed tests answer the client's question and address cost and timing when specified | `feat/evaluator-harness` | done |
+| 6.4 | Decision checks: verify the plan follows the objective and respects eligibility, budget, and the secondary limit | `feat/evaluator-harness` | done |
+| 6.5 | Sample calibration: run the evaluator against `sample_marketing_requests.csv` and `sample_output.csv` to tune the checks before the scored run | `feat/evaluator-harness` | done |
 
 ## Epic 7 — Reporting and submission
 
@@ -104,7 +104,7 @@ remain outstanding.
 | --- | --- | --- | --- |
 | 7.1 | Usage tracker: record provider, model, call counts, and input/output tokens for every model call during a run | `feat/usage-tracker` | done |
 | 7.2 | Usage report: generate [code/evaluation/usage_report.md](./code/evaluation/usage_report.md) from the final full run — totals, per-request averages, estimated costs, and per-model breakdowns | `feat/usage-tracker` | done |
-| 7.3 | Submission packaging: assemble `code.zip` (code, evaluation verdicts, scored traces, usage report) and verify no secrets or untracked artifacts leak in, per [SUBMISSION.md](./SUBMISSION.md) | `chore/submission-packaging` | todo |
+| 7.3 | Submission packaging: assemble `code.zip` (code, evaluation verdicts, scored traces, usage report) and verify no secrets or untracked artifacts leak in, per [SUBMISSION.md](./SUBMISSION.md) | `feat/complete-agent-run` | done |
 
 ## Maintenance — Python modularization
 

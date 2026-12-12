@@ -2,6 +2,8 @@ import argparse
 from pathlib import Path
 import sys
 
+from agent.full_run import run_full_requests
+from agent.processor import process_request
 from data_access.request_loader import load_marketing_requests
 
 
@@ -21,11 +23,12 @@ def main(argv=None):
     args = parser.parse_args(argv)
 
     requests = load_marketing_requests(args.requests)
-    print("Loaded {} campaign requests".format(len(requests)))
-    print(
-        "No case processor has been configured; use run_full_requests() "
-        "from agent/full_run.py"
+    output_path = REPOSITORY_ROOT / "output.csv"
+    cache_path = REPOSITORY_ROOT / ".full_run_cache.jsonl"
+    records = run_full_requests(
+        requests, process_request, output_path, cache_path, batch_size=25
     )
+    print("Wrote {} campaign allocations to {}".format(len(records), output_path))
     return 0
 
 

@@ -2,12 +2,14 @@ import csv
 import json
 import tempfile
 import unittest
+import zipfile
 from decimal import Decimal
 from pathlib import Path
 
 from data_access.request_loader import load_marketing_requests
 from evaluation.main import check_evidence_references, evaluate_output
 from evaluation.usage import UsageTracker, write_usage_report
+from package_submission import package_submission
 from output.writer import OutputRecord, write_output_csv
 
 
@@ -75,6 +77,17 @@ class EvaluatorHarnessTests(unittest.TestCase):
             self.assertIn("- Model calls: 2", text)
             self.assertIn("- Total tokens: 200", text)
             self.assertIn("- Average tokens/request: 100.00", text)
+
+    def test_submission_package_contains_readme_entrypoint_and_reports(self):
+        with tempfile.TemporaryDirectory() as directory:
+            destination = Path(directory) / "code.zip"
+            package_submission(destination)
+            with zipfile.ZipFile(destination) as archive:
+                names = set(archive.namelist())
+            self.assertIn("code/main.py", names)
+            self.assertIn("code/evaluation/evaluation.md", names)
+            self.assertIn("code/evaluation/usage_report.md", names)
+            self.assertIn("README.md", names)
 
 
 if __name__ == "__main__":

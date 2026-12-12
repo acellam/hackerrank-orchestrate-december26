@@ -84,16 +84,19 @@ def evaluate_output(
                     ).format(", ".join(str(item) for item in unknown_refs))
                     verdicts.append(EvaluationVerdict(row["case_id"], verdict, reason))
                     continue
-                secondary_limit_checks = [
-                    metric["secondary"]["meets_limit"]
-                    for metric in decision_metrics
-                    if "secondary" in metric
-                ]
-                passing_allocations = [
-                    item["ad_variant_id"]
+                allocation_keys = {
+                    (item["ad_variant_id"], item["scope"]["scope_id"])
                     for item in allocations
-                ]
-                if passing_allocations and False in secondary_limit_checks:
+                }
+                failed_allocation = any(
+                    (
+                        metric["ad_variant_id"],
+                        metric["scope"]["scope_id"],
+                    ) in allocation_keys
+                    and metric["secondary"]["meets_limit"] is not True
+                    for metric in decision_metrics
+                )
+                if failed_allocation:
                     verdict = "fail"
                     reason = "Decision: an allocated placement has a failed secondary limit."
                 else:
