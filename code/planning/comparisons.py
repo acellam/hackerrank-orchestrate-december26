@@ -1,9 +1,10 @@
 from datetime import date, timedelta
-from decimal import Decimal, localcontext
+from decimal import Decimal
 from fractions import Fraction
 from typing import Dict, List, Optional, Sequence, Tuple
 
 from evidence.cutoff import validate_as_of
+from planning.money import sum_amounts
 
 
 def _descriptions(values: List[str], name: str) -> None:
@@ -14,14 +15,6 @@ def _descriptions(values: List[str], name: str) -> None:
 def _amount(value: Decimal, name: str) -> None:
     if not isinstance(value, Decimal) or not value.is_finite() or value < 0:
         raise ValueError("{} must be a nonnegative finite Decimal".format(name))
-
-
-def _sum_amounts(values: Sequence[Decimal]) -> Decimal:
-    lowest_exponent = min(value.as_tuple().exponent for value in values)
-    highest_digit = max(value.adjusted() for value in values)
-    with localcontext() as context:
-        context.prec = max(1, highest_digit - lowest_exponent + len(str(len(values))) + 1)
-        return sum(values, Decimal(0))
 
 
 def propose_comparison(
@@ -52,7 +45,7 @@ def propose_comparison(
     _amount(budget_usd, "budget_usd")
     for allocation in rollout_allocations_usd:
         _amount(allocation, "rollout allocation")
-    available_for_test_usd = _sum_amounts(
+    available_for_test_usd = sum_amounts(
         [budget_usd]
         + [allocation.copy_negate() for allocation in rollout_allocations_usd]
     )
@@ -78,7 +71,7 @@ def propose_comparison(
         estimate = None
         fits_budget = None
         if arm_costs_usd is not None and setup_fee_usd is not None:
-            estimate = _sum_amounts((*arm_costs_usd, setup_fee_usd))
+            estimate = sum_amounts((*arm_costs_usd, setup_fee_usd))
             exact_cost = sum((Fraction(value) for value in arm_costs_usd), Fraction(0))
             exact_cost += Fraction(setup_fee_usd)
             fits_budget = exact_cost <= Fraction(available_for_test_usd)

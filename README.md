@@ -45,8 +45,10 @@ conservatively for secondary-rate comparability. That check does not approve the
 primary performance benchmarks. Caller-authored test proposals can be linked to retrieved
 sources and assessed against the case budget and timing, but their claims and design still
 need review. Completed-comparison tools calculate and cite arm metrics; they do not
-automatically decide causation or whether to change the recommendation. Run the tests from
-the repository root with:
+automatically decide causation or whether to change the recommendation. An allocation
+checker enforces a conservative set of constraints on caller-selected placements and
+declared capacity projections; it does not rank ads or validate the projections. Run the
+tests from the repository root with:
 
 ```bash
 python3 -m unittest discover -s code -p 'test_*.py'

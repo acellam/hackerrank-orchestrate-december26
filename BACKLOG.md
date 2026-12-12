@@ -63,7 +63,7 @@ net-value comparisons, causal interpretation, and recommendation changes remain 
 | --- | --- | --- | --- |
 | 4.1 | Agent tool layer: expose the brief, performance, creative, comparison, and limit accessors as callable agent tools | `feat/agent-tools` | in progress |
 | 4.2 | Creative inspection: extract decision-relevant details from ad copy, images, and video (openings, offers, CTAs) with exact line, image-detail, or timestamp citations | `feat/creative-inspection` | todo |
-| 4.3 | Allocation planner: choose ads and scopes, split `budget_usd` within scope eligibility, scope `max_spend_usd`, and ad limits, and compute `unallocated_budget_usd` from rollout allocations alone | `feat/allocation-planner` | todo |
+| 4.3 | Allocation planner: choose ads and scopes, split `budget_usd` within scope eligibility, scope `max_spend_usd`, and ad limits, and compute `unallocated_budget_usd` from rollout allocations alone | `feat/allocation-planner` | in progress |
 | 4.4 | Creative recommendations: keep/edit/make recommendations with the creative element and supporting evidence; include a usable creative brief when a new creative is requested | `feat/creative-recommendations` | todo |
 | 4.5 | Proposed A/B designs: state arms, changed element, held-fixed factors, and the decision threshold; when the request gives test prices or a result-use date, estimate arm costs, one-time fees, remaining budget, and delivery-plus-reporting time | `feat/proposed-ab-design` | in progress |
 | 4.6 | Rationale generation: a brief explanation tying the plan to the client's goal, budget, and secondary limit, grounded in the evidence ledger (no hardcoded case answers) | `feat/rationale-generation` | todo |
@@ -75,6 +75,9 @@ The 4.1 tools batch client and peer records and track citations, but creative in
 and integration into a running agent remain outstanding.
 Peer evidence retrieval and a conservative secondary-rate gate are available, but item 2.3
 remains in progress until primary benchmarking and the agent use the comparability policy.
+The 4.3 allocation checker validates caller-selected placements and declared capacity
+projections conservatively. Ranking, evidence-derived forecasts, and the complete planner
+remain outstanding.
 
 ## Epic 5 — Output contract
 
