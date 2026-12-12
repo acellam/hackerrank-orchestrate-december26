@@ -32,14 +32,14 @@ so each accessor ships with focused tests against the real dataset files.
 | # | Feature | Branch | Status |
 | --- | --- | --- | --- |
 | 2.1 | `as_of` cutoff filter: a single shared rule that excludes reports published after the cutoff and treats unsettled records (`settles_on` after cutoff, NULL counts) as pending | `feat/as-of-cutoff` | done |
-| 2.2 | Evidence ledger: collect every report, comparison, and creative ID the agent uses, with a note on what each supports, to back `evidence_refs_json` | `feat/evidence-ledger` | done |
-| 2.3 | Peer benchmark gate: allow peer-ad performance as a benchmark only when goal, audience, and measurement window are comparable | `feat/peer-benchmark-gate` | done |
+| 2.2 | Evidence ledger: collect every report, comparison, and creative ID the agent uses, with a note on what each supports, to back `evidence_refs_json` | `feat/evidence-ledger` | in progress |
+| 2.3 | Peer benchmark gate: allow peer-ad performance as a benchmark only when goal, audience, and measurement window are comparable | `feat/peer-benchmark-gate` | in progress |
 
 ## Epic 3 — Metrics engine
 
 | # | Feature | Branch | Status |
 | --- | --- | --- | --- |
-| 3.1 | Funnel metrics: compute CTR, cost per confirmed outcome, and stage counts per ad × scope from deliveries joined to outcome reports | `feat/funnel-metrics` | done |
+| 3.1 | Funnel metrics: compute CTR, cost per confirmed outcome, and stage counts per ad × scope from deliveries joined to outcome reports | `feat/funnel-metrics` | in progress |
 | 3.2 | Secondary limit check: compute the secondary metric from numerator/denominator records and evaluate it against the request's operator and limit | `feat/secondary-limit-check` | done |
 | 3.3 | Net-value objective: support signed contribution per qualifying unit (e.g. request-supplied per-unit values, returns and credits already reflected) | `feat/net-value-metric` | todo |
 | 3.4 | Completed-comparison analysis: for a relevant `comparison_id`, compute both arms' primary and secondary movement and whether the result changes the recommendation | `feat/comparison-analysis` | todo |
@@ -52,6 +52,10 @@ dated, ad-specific terms can be retrieved and applied by the agent.
 | --- | --- | --- | --- |
 | 3.3a | Calculate net contribution from confirmed counts, explicit per-unit terms, and spend | `feat/net-value-metric` | done |
 
+Items 2.2 and 2.3 have standalone utilities but still require integration into the agent.
+Item 3.1 must prevent incomplete qualifying outcomes from being treated as a complete
+cost-per-outcome result and preserve the evidence IDs needed to audit calculations.
+
 ## Epic 4 — Agent and planning
 
 | # | Feature | Branch | Status |
@@ -60,8 +64,11 @@ dated, ad-specific terms can be retrieved and applied by the agent.
 | 4.2 | Creative inspection: extract decision-relevant details from ad copy, images, and video (openings, offers, CTAs) with exact line, image-detail, or timestamp citations | `feat/creative-inspection` | todo |
 | 4.3 | Allocation planner: choose ads and scopes, split `budget_usd` within scope eligibility, scope `max_spend_usd`, and ad limits, and compute `unallocated_budget_usd` from rollout allocations alone | `feat/allocation-planner` | todo |
 | 4.4 | Creative recommendations: keep/edit/make recommendations with the creative element and supporting evidence; include a usable creative brief when a new creative is requested | `feat/creative-recommendations` | todo |
-| 4.5 | Proposed A/B designs: state arms, changed element, held-fixed factors, and the decision threshold; when the request gives test prices or a result-use date, estimate arm costs, one-time fees, remaining budget, and delivery-plus-reporting time | `feat/proposed-ab-design` | done |
+| 4.5 | Proposed A/B designs: state arms, changed element, held-fixed factors, and the decision threshold; when the request gives test prices or a result-use date, estimate arm costs, one-time fees, remaining budget, and delivery-plus-reporting time | `feat/proposed-ab-design` | in progress |
 | 4.6 | Rationale generation: a brief explanation tying the plan to the client's goal, budget, and secondary limit, grounded in the evidence ledger (no hardcoded case answers) | `feat/rationale-generation` | todo |
+
+The 4.5 feasibility calculator is implemented, but evidence-grounded design generation and
+integration with the agent remain outstanding.
 
 ## Epic 5 — Output contract
 
