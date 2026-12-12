@@ -1,0 +1,52 @@
+import csv
+import json
+import tempfile
+import unittest
+from decimal import Decimal
+from pathlib import Path
+
+from data_access.request_loader import load_marketing_requests
+from evaluation.main import evaluate_output
+from output.writer import OutputRecord, write_output_csv
+
+
+DATASET = Path(__file__).resolve().parents[2] / "dataset"
+
+
+class EvaluatorHarnessTests(unittest.TestCase):
+    def setUp(self):
+        self.requests = load_marketing_requests(
+            DATASET / "sample_marketing_requests.csv"
+        )[:2]
+
+    def test_evaluator_writes_one_verdict_and_checks_budget(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            output = root / "output.csv"
+            records = [
+                OutputRecord(
+                    case_id=request.case_id,
+                    allocations=[],
+                    unallocated_budget_usd=request.budget_usd,
+                    decision_metrics=[],
+                    creative_recommendations=[],
+                    comparisons=[],
+                    evidence_refs=[
+                        {"source_id": request.case_id, "detail": "Client budget"}
+                    ],
+                    rationale="No supported allocation was identified.",
+                )
+                for request in self.requests
+            ]
+            write_output_csv(records, self.requests, output)
+
+            verdicts = evaluate_output(self.requests, output)
+            self.assertEqual(len(verdicts), 2)
+            self.assertEqual({item.case_id for item in verdicts}, {
+                request.case_id for request in self.requests
+            })
+            self.assertTrue(all(item.verdict == "pass" for item in verdicts))
+
+
+if __name__ == "__main__":
+    unittest.main()
