@@ -42,7 +42,9 @@ The case tools load cutoff-visible client records in batches and accept citation
 retrieved sources. A citation still needs a relevant, accurate claim; peer performance and
 the running agent are not yet integrated. Peer records can also be inspected and checked
 conservatively for secondary-rate comparability. That check does not approve their use as
-primary performance benchmarks. Run the tests from the repository root with:
+primary performance benchmarks. Caller-authored test proposals can be linked to retrieved
+sources and assessed against the case budget and timing, but their claims and design still
+need review. Run the tests from the repository root with:
 
 ```bash
 python3 -m unittest discover -s code -p 'test_*.py'

@@ -2,7 +2,7 @@ import sqlite3
 from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
-from typing import TYPE_CHECKING, Dict, List, Tuple, Union
+from typing import TYPE_CHECKING, Dict, Iterable, List, Tuple, Union
 
 from data_access.ab_test_accessor import ABTestRecord, ab_test_from_row
 from data_access.ad_catalog_accessor import AdRecord, load_ads_for_campaign
@@ -15,7 +15,7 @@ from data_access.scope_accessor import ScopeRecord, load_scopes_for_case
 from data_access.secondary_accessor import SecondaryReport, secondary_from_row
 from data_access.video_segment_accessor import VideoSegmentRecord, video_segment_from_row
 from evidence.cutoff import validate_as_of
-from evidence.ledger import EvidenceLedger
+from evidence.ledger import EvidenceLedger, EvidenceReference
 
 if TYPE_CHECKING:
     from agent.peer_evidence import PeerEvidence
@@ -167,9 +167,20 @@ class CaseEvidenceTools:
         )
 
     def cite(self, source_id: str, detail: str) -> None:
-        if not isinstance(source_id, str) or source_id.strip() not in self._source_ids:
-            raise ValueError("source_id was not retrieved for this case and cutoff")
-        self._ledger.add(source_id, detail)
+        self.cite_many((EvidenceReference(source_id, detail),))
+
+    def cite_many(self, references: Iterable[EvidenceReference]) -> None:
+        references = tuple(references)
+        for reference in references:
+            if (
+                not isinstance(reference.source_id, str)
+                or reference.source_id.strip() not in self._source_ids
+            ):
+                raise ValueError("source_id was not retrieved for this case and cutoff")
+            if not isinstance(reference.detail, str) or not reference.detail.strip():
+                raise ValueError("evidence detail must not be empty")
+        for reference in references:
+            self._ledger.add(reference.source_id, reference.detail)
 
     def include_peer_evidence(self, peer: "PeerEvidence") -> None:
         if peer.request != self.evidence.request:

@@ -66,8 +66,9 @@ Items 2.2 and 2.3 have standalone utilities but still require integration into t
 | 4.5 | Proposed A/B designs: state arms, changed element, held-fixed factors, and the decision threshold; when the request gives test prices or a result-use date, estimate arm costs, one-time fees, remaining budget, and delivery-plus-reporting time | `feat/proposed-ab-design` | in progress |
 | 4.6 | Rationale generation: a brief explanation tying the plan to the client's goal, budget, and secondary limit, grounded in the evidence ledger (no hardcoded case answers) | `feat/rationale-generation` | todo |
 
-The 4.5 feasibility calculator is implemented, but evidence-grounded design generation and
-integration with the agent remain outstanding.
+The 4.5 calculator and case-linked, source-cited proposal tool are implemented. The caller
+must still author and verify the design; evidence-grounded generation and integration with
+a running agent remain outstanding.
 The 4.1 tools batch client and peer records and track citations, but creative inspection
 and integration into a running agent remain outstanding.
 Peer evidence retrieval and a conservative secondary-rate gate are available, but item 2.3
