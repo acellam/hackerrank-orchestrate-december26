@@ -2,7 +2,7 @@ import sqlite3
 from contextlib import closing
 from dataclasses import dataclass
 from pathlib import Path
-from typing import Dict, List, Tuple, Union
+from typing import TYPE_CHECKING, Dict, List, Tuple, Union
 
 from data_access.ab_test_accessor import ABTestRecord, ab_test_from_row
 from data_access.ad_catalog_accessor import AdRecord, load_ads_for_campaign
@@ -17,11 +17,14 @@ from data_access.video_segment_accessor import VideoSegmentRecord, video_segment
 from evidence.cutoff import validate_as_of
 from evidence.ledger import EvidenceLedger
 
+if TYPE_CHECKING:
+    from agent.peer_evidence import PeerEvidence
+
 
 DEFAULT_DATASET_DIR = Path(__file__).resolve().parents[2] / "dataset"
 
 
-def _readonly_uri(path: Path) -> str:
+def readonly_uri(path: Path) -> str:
     return path.resolve().as_uri() + "?mode=ro"
 
 
@@ -50,7 +53,7 @@ def load_case_evidence(
     ads = tuple(load_ads_for_campaign(request.campaign_id, root / "ads.sqlite"))
     cutoff = request.as_of.isoformat()
 
-    with closing(sqlite3.connect(_readonly_uri(root / "case_scopes.sqlite"), uri=True)) as db:
+    with closing(sqlite3.connect(readonly_uri(root / "case_scopes.sqlite"), uri=True)) as db:
         db.row_factory = sqlite3.Row
         for alias, filename in (
             ("delivery_db", "delivery_report.sqlite"),
@@ -60,7 +63,7 @@ def load_case_evidence(
             ("comparison_db", "ab_tests.sqlite"),
             ("video_db", "video_segment_metrics.sqlite"),
         ):
-            db.execute("ATTACH DATABASE ? AS " + alias, (_readonly_uri(root / filename),))
+            db.execute("ATTACH DATABASE ? AS " + alias, (readonly_uri(root / filename),))
 
         deliveries = tuple(
             delivery_from_row(row)
@@ -167,6 +170,15 @@ class CaseEvidenceTools:
         if not isinstance(source_id, str) or source_id.strip() not in self._source_ids:
             raise ValueError("source_id was not retrieved for this case and cutoff")
         self._ledger.add(source_id, detail)
+
+    def include_peer_evidence(self, peer: "PeerEvidence") -> None:
+        if peer.request != self.evidence.request:
+            raise ValueError("peer evidence must be loaded for the same request and cutoff")
+        self._source_ids.update(item.ad_id for item in peer.ads)
+        self._source_ids.update(item.scope_id for item in peer.scopes)
+        self._source_ids.update(item.delivery_id for item in peer.deliveries)
+        self._source_ids.update(item.report_id for item in peer.outcomes)
+        self._source_ids.update(item.report_id for item in peer.secondary_reports)
 
     def evidence_refs(self) -> List[Dict[str, str]]:
         return self._ledger.to_output_objects()

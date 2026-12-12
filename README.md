@@ -40,7 +40,9 @@ The Python code is grouped by responsibility: `code/data_access/` loads the data
 `code/agent/` provides case-scoped evidence tools, and `code/tests/` contains the tests.
 The case tools load cutoff-visible client records in batches and accept citations only for
 retrieved sources. A citation still needs a relevant, accurate claim; peer performance and
-the running agent are not yet integrated. Run the tests from the repository root with:
+the running agent are not yet integrated. Peer records can also be inspected and checked
+conservatively for secondary-rate comparability. That check does not approve their use as
+primary performance benchmarks. Run the tests from the repository root with:
 
 ```bash
 python3 -m unittest discover -s code -p 'test_*.py'

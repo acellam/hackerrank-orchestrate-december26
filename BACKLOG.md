@@ -68,8 +68,10 @@ Items 2.2 and 2.3 have standalone utilities but still require integration into t
 
 The 4.5 feasibility calculator is implemented, but evidence-grounded design generation and
 integration with the agent remain outstanding.
-The 4.1 case-evidence tool batches client records and tracks citations, but peer evidence,
-creative inspection, and integration into a running agent remain outstanding.
+The 4.1 tools batch client and peer records and track citations, but creative inspection
+and integration into a running agent remain outstanding.
+Peer evidence retrieval and a conservative secondary-rate gate are available, but item 2.3
+remains in progress until primary benchmarking and the agent use the comparability policy.
 
 ## Epic 5 — Output contract
 
