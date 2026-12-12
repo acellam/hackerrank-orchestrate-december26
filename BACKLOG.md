@@ -19,7 +19,7 @@ so each accessor ships with focused tests against the real dataset files.
 | 1.2 | Campaign brief loader: resolve `campaign_id` to its Markdown brief in `dataset/campaign_briefs/` and extract goal, audience, qualifying outcome, budget, and deadline | `feat/brief-loader` | done |
 | 1.3 | Scope accessor: query `case_scopes.sqlite` by `case_id`, exposing eligibility, `max_spend_usd`, and delivery dimensions per `scope_id` | `feat/scope-accessor` | done |
 | 1.4 | Ad catalog accessor: query `ads.sqlite` for campaign and peer ads (`ad_source`), copy, CTA, brand, and `media_path` | `feat/ad-catalog-accessor` | done |
-| 1.5 | Ad limits accessor: query `ad_limits.sqlite` by scope and ad, honoring `effective_on`/`reported_on` against the request cutoff | `feat/ad-limits-accessor` | todo |
+| 1.5 | Ad limits accessor: query `ad_limits.sqlite` by scope and ad, honoring `effective_on`/`reported_on` against the request cutoff | `feat/ad-limits-accessor` | done |
 | 1.6 | Delivery accessor: query `delivery_report.sqlite` by scope and ad with date filtering (impressions, clicks, interactions, video starts, spend) | `feat/delivery-accessor` | todo |
 | 1.7 | Outcome accessor: query `outcome_reports.sqlite` by `delivery_id`, separating funnel vs outcome stages and respecting `reported_on`/`settles_on` | `feat/outcome-accessor` | todo |
 | 1.8 | Secondary metrics accessor: query `secondary_reports.sqlite` (numerator, denominator, window) with settlement-aware filtering | `feat/secondary-accessor` | todo |
