@@ -29,6 +29,22 @@ class VideoSegmentRecord:
     reported_on: date
 
 
+def video_segment_from_row(row: sqlite3.Row) -> VideoSegmentRecord:
+    start = row["playbacks_at_start"]
+    end = row["playbacks_at_end"]
+    return VideoSegmentRecord(
+        segment_report_id=row["segment_report_id"],
+        delivery_id=row["delivery_id"],
+        segment_start_ms=row["segment_start_ms"],
+        segment_end_ms=row["segment_end_ms"],
+        playbacks_at_start=start,
+        playbacks_at_end=end,
+        retention_rate=Decimal(end) / Decimal(start) if start else None,
+        cta_clicks=row["cta_clicks"],
+        reported_on=date.fromisoformat(row["reported_on"]),
+    )
+
+
 def load_video_segments(
     delivery_id: str,
     as_of: date,
@@ -52,28 +68,7 @@ def load_video_segments(
             (delivery_id,),
         ).fetchall()
 
-    segments = []
-    for row in rows:
-        playbacks_at_start = row["playbacks_at_start"]
-        playbacks_at_end = row["playbacks_at_end"]
-        retention_rate = (
-            Decimal(playbacks_at_end) / Decimal(playbacks_at_start)
-            if playbacks_at_start
-            else None
-        )
-        segments.append(
-            VideoSegmentRecord(
-                segment_report_id=row["segment_report_id"],
-                delivery_id=row["delivery_id"],
-                segment_start_ms=row["segment_start_ms"],
-                segment_end_ms=row["segment_end_ms"],
-                playbacks_at_start=playbacks_at_start,
-                playbacks_at_end=playbacks_at_end,
-                retention_rate=retention_rate,
-                cta_clicks=row["cta_clicks"],
-                reported_on=date.fromisoformat(row["reported_on"]),
-            )
-        )
+    segments = [video_segment_from_row(row) for row in rows]
     return [
         segment
         for segment in segments

@@ -27,6 +27,20 @@ class DeliveryRecord:
     ad_id: str
 
 
+def delivery_from_row(row: sqlite3.Row) -> DeliveryRecord:
+    return DeliveryRecord(
+        delivery_id=row["delivery_id"],
+        scope_id=row["scope_id"],
+        delivery_date=date.fromisoformat(row["delivery_date"]),
+        impressions=row["impressions"],
+        clicks=row["clicks"],
+        interactions=row["interactions"],
+        video_starts=row["video_starts"],
+        spend_usd=Decimal(str(row["spend_usd"])),
+        ad_id=row["ad_id"],
+    )
+
+
 def load_deliveries(
     scope_id: str,
     ad_id: str,
@@ -53,20 +67,7 @@ def load_deliveries(
             (scope_id, ad_id),
         ).fetchall()
 
-    deliveries = [
-        DeliveryRecord(
-            delivery_id=row["delivery_id"],
-            scope_id=row["scope_id"],
-            delivery_date=date.fromisoformat(row["delivery_date"]),
-            impressions=row["impressions"],
-            clicks=row["clicks"],
-            interactions=row["interactions"],
-            video_starts=row["video_starts"],
-            spend_usd=Decimal(str(row["spend_usd"])),
-            ad_id=row["ad_id"],
-        )
-        for row in rows
-    ]
+    deliveries = [delivery_from_row(row) for row in rows]
     return [
         delivery
         for delivery in deliveries

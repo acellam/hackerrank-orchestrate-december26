@@ -24,6 +24,18 @@ class ABTestRecord:
     reported_on: date
 
 
+def ab_test_from_row(row: sqlite3.Row) -> ABTestRecord:
+    return ABTestRecord(
+        comparison_id=row["comparison_id"],
+        arm_id=row["arm_id"],
+        delivery_id=row["delivery_id"],
+        assignment_method=row["assignment_method"],
+        changed_element=row["changed_element"],
+        held_fixed=row["held_fixed"],
+        reported_on=date.fromisoformat(row["reported_on"]),
+    )
+
+
 def load_comparison_arms(
     comparison_id: str,
     as_of: date,
@@ -46,18 +58,7 @@ def load_comparison_arms(
             (comparison_id,),
         ).fetchall()
 
-    comparisons = [
-        ABTestRecord(
-            comparison_id=row["comparison_id"],
-            arm_id=row["arm_id"],
-            delivery_id=row["delivery_id"],
-            assignment_method=row["assignment_method"],
-            changed_element=row["changed_element"],
-            held_fixed=row["held_fixed"],
-            reported_on=date.fromisoformat(row["reported_on"]),
-        )
-        for row in rows
-    ]
+    comparisons = [ab_test_from_row(row) for row in rows]
     return [
         comparison
         for comparison in comparisons

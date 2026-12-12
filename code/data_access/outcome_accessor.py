@@ -26,6 +26,26 @@ class OutcomeReport:
     status: str
 
 
+def outcome_from_row(row: sqlite3.Row, as_of: date) -> OutcomeReport:
+    settles_on = (
+        date.fromisoformat(row["settles_on"])
+        if row["settles_on"] is not None
+        else None
+    )
+    count = row["count"]
+    return OutcomeReport(
+        report_id=row["report_id"],
+        delivery_id=row["delivery_id"],
+        event=row["event"],
+        stage=row["stage"],
+        count=count,
+        reported_on=date.fromisoformat(row["reported_on"]),
+        settles_on=settles_on,
+        measurement_definition=row["measurement_definition"],
+        status="pending" if is_pending_record(count, settles_on, as_of) else "confirmed",
+    )
+
+
 def load_outcome_reports(
     delivery_id: str,
     as_of: date,
@@ -50,30 +70,7 @@ def load_outcome_reports(
 
     reports = []
     for row in rows:
-        reported_on = date.fromisoformat(row["reported_on"])
-        settles_on = (
-            date.fromisoformat(row["settles_on"])
-            if row["settles_on"] is not None
-            else None
-        )
-        count = row["count"]
-        if not is_on_or_before_cutoff(reported_on, as_of):
+        if not is_on_or_before_cutoff(date.fromisoformat(row["reported_on"]), as_of):
             continue
-        reports.append(
-            OutcomeReport(
-                report_id=row["report_id"],
-                delivery_id=row["delivery_id"],
-                event=row["event"],
-                stage=row["stage"],
-                count=count,
-                reported_on=reported_on,
-                settles_on=settles_on,
-                measurement_definition=row["measurement_definition"],
-                status=(
-                    "pending"
-                    if is_pending_record(count, settles_on, as_of)
-                    else "confirmed"
-                ),
-            )
-        )
+        reports.append(outcome_from_row(row, as_of))
     return reports

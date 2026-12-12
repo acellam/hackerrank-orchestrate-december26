@@ -24,6 +24,23 @@ class AdLimitRecord:
     reason: str
 
 
+def ad_limit_from_row(row: sqlite3.Row) -> AdLimitRecord:
+    return AdLimitRecord(
+        limit_id=row["limit_id"],
+        scope_id=row["scope_id"],
+        ad_id=row["ad_id"],
+        max_spend_usd=(
+            Decimal(str(row["max_spend_usd"]))
+            if row["max_spend_usd"] is not None
+            else None
+        ),
+        remaining_capacity=row["remaining_capacity"],
+        effective_on=date.fromisoformat(row["effective_on"]),
+        reported_on=date.fromisoformat(row["reported_on"]),
+        reason=row["reason"],
+    )
+
+
 def load_ad_limits(
     scope_id: str,
     ad_id: str,
@@ -50,23 +67,7 @@ def load_ad_limits(
             (scope_id, ad_id),
         ).fetchall()
 
-    limits = [
-        AdLimitRecord(
-            limit_id=row["limit_id"],
-            scope_id=row["scope_id"],
-            ad_id=row["ad_id"],
-            max_spend_usd=(
-                Decimal(str(row["max_spend_usd"]))
-                if row["max_spend_usd"] is not None
-                else None
-            ),
-            remaining_capacity=row["remaining_capacity"],
-            effective_on=date.fromisoformat(row["effective_on"]),
-            reported_on=date.fromisoformat(row["reported_on"]),
-            reason=row["reason"],
-        )
-        for row in rows
-    ]
+    limits = [ad_limit_from_row(row) for row in rows]
     return [
         limit
         for limit in limits

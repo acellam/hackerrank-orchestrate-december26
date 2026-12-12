@@ -59,7 +59,7 @@ Items 2.2 and 2.3 have standalone utilities but still require integration into t
 
 | # | Feature | Branch | Status |
 | --- | --- | --- | --- |
-| 4.1 | Agent tool layer: expose the brief, performance, creative, comparison, and limit accessors as callable agent tools | `feat/agent-tools` | todo |
+| 4.1 | Agent tool layer: expose the brief, performance, creative, comparison, and limit accessors as callable agent tools | `feat/agent-tools` | in progress |
 | 4.2 | Creative inspection: extract decision-relevant details from ad copy, images, and video (openings, offers, CTAs) with exact line, image-detail, or timestamp citations | `feat/creative-inspection` | todo |
 | 4.3 | Allocation planner: choose ads and scopes, split `budget_usd` within scope eligibility, scope `max_spend_usd`, and ad limits, and compute `unallocated_budget_usd` from rollout allocations alone | `feat/allocation-planner` | todo |
 | 4.4 | Creative recommendations: keep/edit/make recommendations with the creative element and supporting evidence; include a usable creative brief when a new creative is requested | `feat/creative-recommendations` | todo |
@@ -68,6 +68,8 @@ Items 2.2 and 2.3 have standalone utilities but still require integration into t
 
 The 4.5 feasibility calculator is implemented, but evidence-grounded design generation and
 integration with the agent remain outstanding.
+The 4.1 case-evidence tool batches client records and tracks citations, but peer evidence,
+creative inspection, and integration into a running agent remain outstanding.
 
 ## Epic 5 — Output contract
 
