@@ -40,7 +40,7 @@ so each accessor ships with focused tests against the real dataset files.
 | # | Feature | Branch | Status |
 | --- | --- | --- | --- |
 | 3.1 | Funnel metrics: compute CTR, cost per confirmed outcome, and stage counts per ad × scope from deliveries joined to outcome reports | `feat/funnel-metrics` | done |
-| 3.2 | Secondary limit check: compute the secondary metric from numerator/denominator records and evaluate it against the request's operator and limit | `feat/secondary-limit-check` | todo |
+| 3.2 | Secondary limit check: compute the secondary metric from numerator/denominator records and evaluate it against the request's operator and limit | `feat/secondary-limit-check` | done |
 | 3.3 | Net-value objective: support signed contribution per qualifying unit (e.g. request-supplied per-unit values, returns and credits already reflected) | `feat/net-value-metric` | todo |
 | 3.4 | Completed-comparison analysis: for a relevant `comparison_id`, compute both arms' primary and secondary movement and whether the result changes the recommendation | `feat/comparison-analysis` | todo |
 | 3.5 | Video segment analysis: retention drop-off and CTA engagement per segment window, cited by timestamps from the linked original video | `feat/video-segment-analysis` | todo |
