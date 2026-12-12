@@ -29,13 +29,6 @@ def package_submission(
             "__pycache__", "*.pyc", ".pytest_cache", "submission-stage"
         ))
 
-        cache = REPOSITORY_ROOT / ".full_run_cache.jsonl"
-        if cache.exists():
-            shutil.copy2(
-                cache,
-                stage / "code" / "evaluation" / "scored_agent_traces.jsonl",
-            )
-
         with zipfile.ZipFile(destination, "w", zipfile.ZIP_DEFLATED) as archive:
             for path in sorted(stage.rglob("*")):
                 if path.is_file():

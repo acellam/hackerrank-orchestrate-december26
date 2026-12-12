@@ -88,6 +88,7 @@ class EvaluatorHarnessTests(unittest.TestCase):
             self.assertIn("code/evaluation/evaluation.md", names)
             self.assertIn("code/evaluation/usage_report.md", names)
             self.assertIn("README.md", names)
+            self.assertFalse(any("scored_agent_traces" in name for name in names))
 
 
 if __name__ == "__main__":
