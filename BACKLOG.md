@@ -45,6 +45,13 @@ so each accessor ships with focused tests against the real dataset files.
 | 3.4 | Completed-comparison analysis: for a relevant `comparison_id`, compute both arms' primary and secondary movement and whether the result changes the recommendation | `feat/comparison-analysis` | todo |
 | 3.5 | Video segment analysis: retention drop-off and CTA engagement per segment window, cited by timestamps from the linked original video | `feat/video-segment-analysis` | todo |
 
+Item 3.3 is split to keep the arithmetic independently testable; it remains incomplete until
+dated, ad-specific terms can be retrieved and applied by the agent.
+
+| # | Feature | Branch | Status |
+| --- | --- | --- | --- |
+| 3.3a | Calculate net contribution from confirmed counts, explicit per-unit terms, and spend | `feat/net-value-metric` | done |
+
 ## Epic 4 — Agent and planning
 
 | # | Feature | Branch | Status |
