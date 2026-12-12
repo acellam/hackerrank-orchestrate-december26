@@ -4,8 +4,10 @@ from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
-from typing import Dict, List, Optional, Set, Tuple, Union
+from typing import Dict, Iterable, List, Optional, Set, Tuple, Union
 
+from data_access.delivery_accessor import DeliveryRecord
+from data_access.outcome_accessor import OutcomeReport
 from evidence.cutoff import is_on_or_before_cutoff, is_pending_record, validate_as_of
 
 
@@ -61,6 +63,36 @@ class _Aggregate:
     )
 
 
+_DeliveryKey = Tuple[str, str, str]
+_ReportKey = Tuple[_DeliveryKey, str, str]
+_ReportValue = Tuple[str, date, Optional[int], Optional[date]]
+
+
+def _remember_report(
+    latest_reports: Dict[_ReportKey, _ReportValue],
+    seen_versions: Set[Tuple[_ReportKey, date]],
+    key: _ReportKey,
+    value: _ReportValue,
+) -> None:
+    version = (key, value[1])
+    if version in seen_versions:
+        raise ValueError(
+            "ambiguous outcome revisions for delivery {!r} on {}".format(
+                key[0][2], value[1]
+            )
+        )
+    seen_versions.add(version)
+    previous = latest_reports.get(key)
+    if previous is None or value[1] > previous[1]:
+        latest_reports[key] = value
+
+
+def _validate_event(qualifying_event: str) -> str:
+    if not isinstance(qualifying_event, str) or not qualifying_event.strip():
+        raise ValueError("qualifying_event must not be empty")
+    return qualifying_event.strip()
+
+
 def compute_funnel_metrics(
     as_of: date,
     qualifying_event: str,
@@ -68,15 +100,11 @@ def compute_funnel_metrics(
     outcome_database_path: Union[str, Path] = DEFAULT_OUTCOME_DB,
 ) -> List[FunnelMetrics]:
     validate_as_of(as_of)
-    if not isinstance(qualifying_event, str) or not qualifying_event.strip():
-        raise ValueError("qualifying_event must not be empty")
-    qualifying_event = qualifying_event.strip()
+    qualifying_event = _validate_event(qualifying_event)
 
-    deliveries: Dict[Tuple[str, str, str], Tuple[int, int, Decimal]] = {}
-    latest_reports: Dict[
-        Tuple[Tuple[str, str, str], str, str],
-        Tuple[str, date, Optional[int], Optional[date]],
-    ] = {}
+    deliveries: Dict[_DeliveryKey, Tuple[int, int, Decimal]] = {}
+    latest_reports: Dict[_ReportKey, _ReportValue] = {}
+    seen_versions: Set[Tuple[_ReportKey, date]] = set()
 
     with closing(sqlite3.connect(str(delivery_database_path))) as connection:
         connection.row_factory = sqlite3.Row
@@ -122,17 +150,53 @@ def compute_funnel_metrics(
             else None
         )
         report_key = (delivery_key, row["stage"], row["event"])
-        previous = latest_reports.get(report_key)
-        if previous is not None and previous[1] == reported_on:
-            raise ValueError(
-                "ambiguous outcome revisions for delivery {!r} on {}".format(
-                    row["delivery_id"], reported_on
-                )
-            )
-        latest_reports[report_key] = (
-            row["report_id"], reported_on, row["count"], settles_on
+        _remember_report(
+            latest_reports, seen_versions, report_key,
+            (row["report_id"], reported_on, row["count"], settles_on),
         )
 
+    return _build_funnel_metrics(deliveries, latest_reports, qualifying_event, as_of)
+
+
+def compute_funnel_metrics_from_records(
+    deliveries: Iterable[DeliveryRecord],
+    outcomes: Iterable[OutcomeReport],
+    as_of: date,
+    qualifying_event: str,
+) -> List[FunnelMetrics]:
+    """Compute the same metrics for a selected set of already retrieved records."""
+    validate_as_of(as_of)
+    qualifying_event = _validate_event(qualifying_event)
+    selected: Dict[_DeliveryKey, Tuple[int, int, Decimal]] = {}
+    keys_by_id: Dict[str, _DeliveryKey] = {}
+    for delivery in deliveries:
+        if not is_on_or_before_cutoff(delivery.delivery_date, as_of):
+            continue
+        if delivery.delivery_id in keys_by_id:
+            raise ValueError("duplicate delivery_id {!r}".format(delivery.delivery_id))
+        key = (delivery.scope_id, delivery.ad_id, delivery.delivery_id)
+        keys_by_id[delivery.delivery_id] = key
+        selected[key] = (delivery.impressions, delivery.clicks, delivery.spend_usd)
+
+    latest_reports: Dict[_ReportKey, _ReportValue] = {}
+    seen_versions: Set[Tuple[_ReportKey, date]] = set()
+    for report in outcomes:
+        key = keys_by_id.get(report.delivery_id)
+        if key is None or not is_on_or_before_cutoff(report.reported_on, as_of):
+            continue
+        _remember_report(
+            latest_reports, seen_versions, (key, report.stage, report.event),
+            (report.report_id, report.reported_on, report.count, report.settles_on),
+        )
+    return _build_funnel_metrics(selected, latest_reports, qualifying_event, as_of)
+
+
+def _build_funnel_metrics(
+    deliveries: Dict[_DeliveryKey, Tuple[int, int, Decimal]],
+    latest_reports: Dict[_ReportKey, _ReportValue],
+    qualifying_event: str,
+    as_of: date,
+) -> List[FunnelMetrics]:
     aggregates: Dict[Tuple[str, str], _Aggregate] = {}
     for (scope_id, ad_id, delivery_id), (
         impressions, clicks, spend_usd
