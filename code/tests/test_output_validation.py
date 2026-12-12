@@ -1,4 +1,5 @@
 import csv
+import json
 import tempfile
 import unittest
 from pathlib import Path
@@ -68,6 +69,20 @@ class OutputValidationTests(unittest.TestCase):
         )
         self.rows[0]["unallocated_budget_usd"] = "0"
         with self.assertRaisesRegex(OutputValidationError, "do not reconcile"):
+            self.validate_rows(self.rows)
+
+    def test_rejects_pending_metric_with_a_value_or_limit_decision(self):
+        metrics = json.loads(self.rows[0]["decision_metrics_json"])
+        pending = metrics[-1]["secondary"]
+        self.assertEqual(pending["status"], "pending")
+        pending["value"] = 0
+        pending["meets_limit"] = True
+        self.rows[0]["decision_metrics_json"] = json.dumps(metrics)
+        with self.assertRaisesRegex(OutputValidationError, "pending"):
+            self.validate_rows(self.rows)
+        pending["value"] = None
+        self.rows[0]["decision_metrics_json"] = json.dumps(metrics)
+        with self.assertRaisesRegex(OutputValidationError, "cannot establish"):
             self.validate_rows(self.rows)
 
 

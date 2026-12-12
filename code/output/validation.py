@@ -66,6 +66,10 @@ def _metric(value: object, secondary: bool) -> None:
         and (not isinstance(value["value"], Decimal) or not value["value"].is_finite())
     ):
         raise ValueError("metric value must be a JSON number or null")
+    if value["status"] in ("pending", "unavailable") and value["value"] is not None:
+        raise ValueError("pending or unavailable metric value must be null")
+    if value["status"] == "confirmed" and value["value"] is None:
+        raise ValueError("confirmed metric value must not be null")
     if secondary:
         if value.get("operator") not in ("<=", ">="):
             raise ValueError("invalid secondary operator")
@@ -77,6 +81,8 @@ def _metric(value: object, secondary: bool) -> None:
             and not isinstance(value["meets_limit"], bool)
         ):
             raise ValueError("meets_limit must be true, false, or null")
+        if value["status"] in ("pending", "unavailable") and value["meets_limit"] is not None:
+            raise ValueError("pending or unavailable metric cannot establish the limit")
 
 
 def _validate_object(field: str, value: dict) -> None:
