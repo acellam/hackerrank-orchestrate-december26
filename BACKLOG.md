@@ -102,8 +102,8 @@ remain outstanding.
 
 | # | Feature | Branch | Status |
 | --- | --- | --- | --- |
-| 7.1 | Usage tracker: record provider, model, call counts, and input/output tokens for every model call during a run | `feat/usage-tracker` | todo |
-| 7.2 | Usage report: generate [code/evaluation/usage_report.md](./code/evaluation/usage_report.md) from the final full run — totals, per-request averages, estimated costs, and per-model breakdowns | `feat/usage-report` | todo |
+| 7.1 | Usage tracker: record provider, model, call counts, and input/output tokens for every model call during a run | `feat/usage-tracker` | done |
+| 7.2 | Usage report: generate [code/evaluation/usage_report.md](./code/evaluation/usage_report.md) from the final full run — totals, per-request averages, estimated costs, and per-model breakdowns | `feat/usage-tracker` | done |
 | 7.3 | Submission packaging: assemble `code.zip` (code, evaluation verdicts, scored traces, usage report) and verify no secrets or untracked artifacts leak in, per [SUBMISSION.md](./SUBMISSION.md) | `chore/submission-packaging` | todo |
 
 ## Maintenance — Python modularization
