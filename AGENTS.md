@@ -6,6 +6,7 @@ These rules apply to every change in this repository:
 
 - Start work only from a dedicated feature branch; never make implementation or bug-fix changes directly on `main`.
 - Keep branches focused on one small feature or bug fix. Split large work into independently testable changes.
+- Pick work from the [feature backlog](BACKLOG.md) and update an item's status when its branch merges into `main`.
 - Before starting a branch, check `git status` and preserve unrelated work.
 - Use established Conventional Commit prefixes for commit subjects, such as `feat:`, `fix:`, `docs:`, `test:`, `chore:`, or `refactor:`.
 - A feature is complete only when its focused tests pass and the change satisfies the relevant business requirements.
