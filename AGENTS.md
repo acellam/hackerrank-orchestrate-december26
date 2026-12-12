@@ -12,6 +12,7 @@ These rules apply to every change in this repository:
 - A feature is complete only when its focused tests pass and the change satisfies the relevant business requirements.
 - Commit each complete, passing feature as an atomic commit with a clear subject. Do not leave passing work uncommitted.
 - Write a specific, imperative Conventional Commit subject that makes the change understandable without reading the diff; use an optional scope when it adds clarity. Keep the subject concise rather than cryptic, and put additional rationale or implementation detail in the commit body.
+- After focused validation passes, push the feature branch and open a pull request to `main` before merging. Give the PR a specific title and a body that states the purpose and backlog item, summarizes the change, and records the validation run and result.
 - Rebase the completed feature branch onto the latest `main`, resolve conflicts, rerun the focused validation on the rebased branch, and sync `main` with the remote before merging or fast-forwarding the feature.
 - When merging the branch into `main`, prefer a fast-forward merge only when the main branch history has not diverged. Otherwise, rebase the feature branch first and repeat its validation.
 - Never force-push shared branches. If a remote is unavailable, report the sync blocker rather than claiming the repositories are synchronized.
