@@ -1,7 +1,7 @@
 import unittest
 from datetime import date, datetime
 
-from cutoff import is_on_or_before_cutoff, is_pending_record, validate_as_of
+from evidence.cutoff import is_on_or_before_cutoff, is_pending_record, validate_as_of
 
 
 class CutoffTests(unittest.TestCase):

@@ -1,6 +1,6 @@
 import unittest
 
-from peer_benchmark_gate import (
+from evidence.peer_benchmark import (
     BenchmarkContext,
     PeerBenchmarkAssessment,
     assess_peer_benchmark,

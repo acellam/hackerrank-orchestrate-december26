@@ -6,7 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import List, Optional, Union
 
-from cutoff import is_on_or_before_cutoff, validate_as_of
+from evidence.cutoff import is_on_or_before_cutoff, validate_as_of
 
 
 DEFAULT_DELIVERY_DB = (

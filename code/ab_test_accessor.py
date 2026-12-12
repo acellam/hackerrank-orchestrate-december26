@@ -5,7 +5,7 @@ from datetime import date
 from pathlib import Path
 from typing import List, Union
 
-from cutoff import is_on_or_before_cutoff, validate_as_of
+from evidence.cutoff import is_on_or_before_cutoff, validate_as_of
 
 
 DEFAULT_AB_TESTS_DB = (

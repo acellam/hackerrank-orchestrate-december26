@@ -1,6 +1,6 @@
 import unittest
 
-from evidence_ledger import EvidenceLedger, EvidenceReference
+from evidence.ledger import EvidenceLedger, EvidenceReference
 
 
 class EvidenceLedgerTests(unittest.TestCase):

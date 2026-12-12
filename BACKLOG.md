@@ -90,7 +90,7 @@ updates dependent imports and runs the existing tests against the real dataset.
 
 | # | Task | Branch | Status |
 | --- | --- | --- | --- |
-| M.1 | Group cutoff, evidence ledger, and peer benchmark policy in an evidence package | `refactor/evidence-package` | todo |
+| M.1 | Group cutoff, evidence ledger, and peer benchmark policy in an evidence package | `refactor/evidence-package` | done |
 | M.2 | Group dataset loaders, accessors, and media resolver in a data-access package; preserve dataset paths | `refactor/data-access-package` | todo |
 | M.3 | Move tests into a dedicated test package and document the test command | `refactor/test-layout` | todo |
 

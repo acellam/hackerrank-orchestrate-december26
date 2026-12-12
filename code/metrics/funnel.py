@@ -6,7 +6,7 @@ from decimal import Decimal
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple, Union
 
-from cutoff import is_on_or_before_cutoff, is_pending_record, validate_as_of
+from evidence.cutoff import is_on_or_before_cutoff, is_pending_record, validate_as_of
 
 
 _DATASET_DIR = Path(__file__).resolve().parents[2] / "dataset"
