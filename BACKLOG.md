@@ -39,7 +39,7 @@ so each accessor ships with focused tests against the real dataset files.
 
 | # | Feature | Branch | Status |
 | --- | --- | --- | --- |
-| 3.1 | Funnel metrics: compute CTR, cost per confirmed outcome, and stage counts per ad × scope from deliveries joined to outcome reports | `feat/funnel-metrics` | in progress |
+| 3.1 | Funnel metrics: compute CTR, cost per confirmed outcome, and stage counts per ad × scope from deliveries joined to outcome reports | `feat/funnel-metrics` | done |
 | 3.2 | Secondary limit check: compute the secondary metric from numerator/denominator records and evaluate it against the request's operator and limit | `feat/secondary-limit-check` | done |
 | 3.3 | Net-value objective: support signed contribution per qualifying unit (e.g. request-supplied per-unit values, returns and credits already reflected) | `feat/net-value-metric` | todo |
 | 3.4 | Completed-comparison analysis: for a relevant `comparison_id`, compute both arms' primary and secondary movement and whether the result changes the recommendation | `feat/comparison-analysis` | todo |
@@ -53,8 +53,6 @@ dated, ad-specific terms can be retrieved and applied by the agent.
 | 3.3a | Calculate net contribution from confirmed counts, explicit per-unit terms, and spend | `feat/net-value-metric` | done |
 
 Items 2.2 and 2.3 have standalone utilities but still require integration into the agent.
-Item 3.1 must prevent incomplete qualifying outcomes from being treated as a complete
-cost-per-outcome result and preserve the evidence IDs needed to audit calculations.
 
 ## Epic 4 — Agent and planning
 

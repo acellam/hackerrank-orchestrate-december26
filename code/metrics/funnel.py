@@ -4,7 +4,7 @@ from dataclasses import dataclass, field
 from datetime import date
 from decimal import Decimal
 from pathlib import Path
-from typing import Dict, List, Optional, Tuple, Union
+from typing import Dict, List, Optional, Set, Tuple, Union
 
 from evidence.cutoff import is_on_or_before_cutoff, is_pending_record, validate_as_of
 
@@ -32,7 +32,10 @@ class FunnelMetrics:
     spend_usd: Decimal
     ctr: Optional[Decimal]
     confirmed_outcomes: int
+    outcome_status: str
     cost_per_confirmed_outcome: Optional[Decimal]
+    delivery_ids: Tuple[str, ...]
+    outcome_report_ids: Tuple[str, ...]
     stage_counts: Tuple[StageCount, ...]
 
 
@@ -49,6 +52,10 @@ class _Aggregate:
     clicks: int = 0
     spend_usd: Decimal = Decimal("0")
     confirmed_outcomes: int = 0
+    delivery_ids: Set[str] = field(default_factory=set)
+    qualifying_delivery_ids: Set[str] = field(default_factory=set)
+    qualifying_pending: bool = False
+    outcome_report_ids: Set[str] = field(default_factory=set)
     stage_counts: Dict[Tuple[str, str], _StageAggregate] = field(
         default_factory=dict
     )
@@ -67,7 +74,8 @@ def compute_funnel_metrics(
 
     deliveries: Dict[Tuple[str, str, str], Tuple[int, int, Decimal]] = {}
     latest_reports: Dict[
-        Tuple[Tuple[str, str, str], str, str], Tuple[Optional[int], Optional[date]]
+        Tuple[Tuple[str, str, str], str, str],
+        Tuple[str, date, Optional[int], Optional[date]],
     ] = {}
 
     with closing(sqlite3.connect(str(delivery_database_path))) as connection:
@@ -114,30 +122,56 @@ def compute_funnel_metrics(
             else None
         )
         report_key = (delivery_key, row["stage"], row["event"])
-        latest_reports[report_key] = (row["count"], settles_on)
+        previous = latest_reports.get(report_key)
+        if previous is not None and previous[1] == reported_on:
+            raise ValueError(
+                "ambiguous outcome revisions for delivery {!r} on {}".format(
+                    row["delivery_id"], reported_on
+                )
+            )
+        latest_reports[report_key] = (
+            row["report_id"], reported_on, row["count"], settles_on
+        )
 
     aggregates: Dict[Tuple[str, str], _Aggregate] = {}
-    for (scope_id, ad_id, _), (impressions, clicks, spend_usd) in deliveries.items():
+    for (scope_id, ad_id, delivery_id), (
+        impressions, clicks, spend_usd
+    ) in deliveries.items():
         aggregate = aggregates.setdefault((scope_id, ad_id), _Aggregate())
         aggregate.delivery_count += 1
+        aggregate.delivery_ids.add(delivery_id)
         aggregate.impressions += impressions
         aggregate.clicks += clicks
         aggregate.spend_usd += spend_usd
 
-    for (delivery_key, stage, event), (count, settles_on) in latest_reports.items():
-        scope_id, ad_id, _ = delivery_key
+    for (delivery_key, stage, event), (
+        report_id, _, count, settles_on
+    ) in latest_reports.items():
+        scope_id, ad_id, delivery_id = delivery_key
         aggregate = aggregates[(scope_id, ad_id)]
+        aggregate.outcome_report_ids.add(report_id)
         counts = aggregate.stage_counts.setdefault((stage, event), _StageAggregate())
+        is_qualifying = stage == "outcome" and event == qualifying_event
+        if is_qualifying:
+            aggregate.qualifying_delivery_ids.add(delivery_id)
         if count is None or is_pending_record(count, settles_on, as_of):
             counts.pending_records += 1
+            if is_qualifying:
+                aggregate.qualifying_pending = True
             continue
 
         counts.confirmed_count += count
-        if stage == "outcome" and event == qualifying_event:
+        if is_qualifying:
             aggregate.confirmed_outcomes += count
 
     results = []
     for (scope_id, ad_id), aggregate in sorted(aggregates.items()):
+        if aggregate.qualifying_delivery_ids != aggregate.delivery_ids:
+            outcome_status = "unavailable"
+        elif aggregate.qualifying_pending:
+            outcome_status = "pending"
+        else:
+            outcome_status = "confirmed"
         ctr = (
             Decimal(aggregate.clicks) / Decimal(aggregate.impressions)
             if aggregate.impressions
@@ -145,7 +179,7 @@ def compute_funnel_metrics(
         )
         cost_per_confirmed_outcome = (
             aggregate.spend_usd / Decimal(aggregate.confirmed_outcomes)
-            if aggregate.confirmed_outcomes
+            if outcome_status == "confirmed" and aggregate.confirmed_outcomes
             else None
         )
         stage_counts = tuple(
@@ -167,7 +201,10 @@ def compute_funnel_metrics(
                 spend_usd=aggregate.spend_usd,
                 ctr=ctr,
                 confirmed_outcomes=aggregate.confirmed_outcomes,
+                outcome_status=outcome_status,
                 cost_per_confirmed_outcome=cost_per_confirmed_outcome,
+                delivery_ids=tuple(sorted(aggregate.delivery_ids)),
+                outcome_report_ids=tuple(sorted(aggregate.outcome_report_ids)),
                 stage_counts=stage_counts,
             )
         )
