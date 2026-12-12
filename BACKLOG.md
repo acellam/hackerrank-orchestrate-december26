@@ -24,7 +24,7 @@ so each accessor ships with focused tests against the real dataset files.
 | 1.7 | Outcome accessor: query `outcome_reports.sqlite` by `delivery_id`, separating funnel vs outcome stages and respecting `reported_on`/`settles_on` | `feat/outcome-accessor` | done |
 | 1.8 | Secondary metrics accessor: query `secondary_reports.sqlite` (numerator, denominator, window) with settlement-aware filtering | `feat/secondary-accessor` | done |
 | 1.9 | A/B test accessor: query `ab_tests.sqlite` for comparison arms, changed element, held-fixed factors, and arm delivery IDs | `feat/ab-test-accessor` | done |
-| 1.10 | Video segment accessor: query `video_segment_metrics.sqlite` for segment windows, playback retention, and CTA clicks | `feat/video-segment-accessor` | todo |
+| 1.10 | Video segment accessor: query `video_segment_metrics.sqlite` for segment windows, playback retention, and CTA clicks | `feat/video-segment-accessor` | done |
 | 1.11 | Media resolver: map `media_path` to files under `dataset/media/` and classify image vs video for creative inspection | `feat/media-resolver` | todo |
 
 ## Epic 2 — Evidence and cutoff rules
