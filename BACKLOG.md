@@ -69,7 +69,7 @@ dated, ad-specific terms can be retrieved and applied by the agent.
 | --- | --- | --- | --- |
 | 5.1 | Output writer: emit `output.csv` at the repository root with the exact published header and one row per scored request | `feat/output-writer` | todo |
 | 5.2 | JSON field serializers: each `_json` column as an array of objects per [dataset/output_json.md](./dataset/output_json.md), `[]` when empty, with optional forecast/uncertainty/test-feasibility fields when requested | `feat/json-serializers` | todo |
-| 5.3 | Contract validator: deterministic check of header, full `case_id` coverage, JSON parseability, and budget arithmetic before a run is called complete | `feat/output-validator` | todo |
+| 5.3 | Contract validator: deterministic check of header, full `case_id` coverage, JSON parseability, and budget arithmetic before a run is called complete | `feat/output-validator` | done |
 | 5.4 | Full-run driver: run all 500 scored requests through the agent API with batching, caching, and resume-on-failure | `feat/full-run-driver` | todo |
 
 ## Epic 6 — Evaluator
