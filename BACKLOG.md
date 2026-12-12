@@ -51,6 +51,7 @@ dated, ad-specific terms can be retrieved and applied by the agent.
 | # | Feature | Branch | Status |
 | --- | --- | --- | --- |
 | 3.3a | Calculate net contribution from confirmed counts, explicit per-unit terms, and spend | `feat/net-value-metric` | done |
+| 3.3b | Project whole qualifying outcomes for a full reservation and calculate net value using explicit terms | `feat/projected-reservation-value` | done |
 
 Items 2.2 and 2.3 have standalone utilities but still require integration into the agent.
 
