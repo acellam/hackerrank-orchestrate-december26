@@ -10,7 +10,7 @@ from evidence.cutoff import is_on_or_before_cutoff, validate_as_of
 
 
 DEFAULT_VIDEO_SEGMENTS_DB = (
-    Path(__file__).resolve().parents[1]
+    Path(__file__).resolve().parents[2]
     / "dataset"
     / "video_segment_metrics.sqlite"
 )

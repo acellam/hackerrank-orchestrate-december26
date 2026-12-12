@@ -1,6 +1,6 @@
 import unittest
 
-from ad_catalog_accessor import load_ads_for_campaign
+from data_access.ad_catalog_accessor import load_ads_for_campaign
 
 
 class AdCatalogAccessorTests(unittest.TestCase):

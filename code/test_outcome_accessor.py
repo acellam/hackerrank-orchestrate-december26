@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from outcome_accessor import load_outcome_reports
+from data_access.outcome_accessor import load_outcome_reports
 
 
 class OutcomeAccessorTests(unittest.TestCase):

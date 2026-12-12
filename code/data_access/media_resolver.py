@@ -3,7 +3,7 @@ from pathlib import Path
 from typing import List, Optional, Union
 
 
-DEFAULT_DATASET_DIR = Path(__file__).resolve().parents[1] / "dataset"
+DEFAULT_DATASET_DIR = Path(__file__).resolve().parents[2] / "dataset"
 _IMAGE_EXTENSIONS = {".jpg"}
 _VIDEO_EXTENSIONS = {".mp4"}
 

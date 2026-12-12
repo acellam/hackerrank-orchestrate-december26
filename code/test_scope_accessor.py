@@ -1,7 +1,7 @@
 import unittest
 from decimal import Decimal
 
-from scope_accessor import load_scopes_for_case
+from data_access.scope_accessor import load_scopes_for_case
 
 
 class ScopeAccessorTests(unittest.TestCase):

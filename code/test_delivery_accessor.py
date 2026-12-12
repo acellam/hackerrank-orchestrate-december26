@@ -2,7 +2,7 @@ import unittest
 from datetime import date
 from decimal import Decimal
 
-from delivery_accessor import load_deliveries
+from data_access.delivery_accessor import load_deliveries
 
 
 class DeliveryAccessorTests(unittest.TestCase):

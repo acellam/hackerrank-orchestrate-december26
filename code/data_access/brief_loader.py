@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import Optional, Union
 
 
-DEFAULT_BRIEFS_DIR = Path(__file__).resolve().parents[1] / "dataset" / "campaign_briefs"
+DEFAULT_BRIEFS_DIR = Path(__file__).resolve().parents[2] / "dataset" / "campaign_briefs"
 _BULLET_PATTERN = re.compile(r"^\s*-\s+\*\*([^*]+)\*\*\s+(.+?)\s*$")
 _BUDGET_PATTERN = re.compile(r"USD\s+([0-9]+(?:\.[0-9]+)?)\.?")
 

@@ -5,7 +5,7 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from video_segment_accessor import load_video_segments
+from data_access.video_segment_accessor import load_video_segments
 
 
 class VideoSegmentAccessorTests(unittest.TestCase):

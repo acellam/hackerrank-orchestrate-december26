@@ -5,7 +5,7 @@ from pathlib import Path
 from typing import List, Optional, Union
 
 
-DEFAULT_ADS_DB = Path(__file__).resolve().parents[1] / "dataset" / "ads.sqlite"
+DEFAULT_ADS_DB = Path(__file__).resolve().parents[2] / "dataset" / "ads.sqlite"
 
 
 @dataclass(frozen=True)

@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from ab_test_accessor import load_comparison_arms
+from data_access.ab_test_accessor import load_comparison_arms
 
 
 class ABTestAccessorTests(unittest.TestCase):

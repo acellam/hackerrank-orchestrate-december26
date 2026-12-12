@@ -9,7 +9,7 @@ from evidence.cutoff import is_on_or_before_cutoff, validate_as_of
 
 
 DEFAULT_AB_TESTS_DB = (
-    Path(__file__).resolve().parents[1] / "dataset" / "ab_tests.sqlite"
+    Path(__file__).resolve().parents[2] / "dataset" / "ab_tests.sqlite"
 )
 
 

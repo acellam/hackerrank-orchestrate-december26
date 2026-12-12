@@ -5,7 +5,7 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from request_loader import REQUEST_FIELDS, load_marketing_requests
+from data_access.request_loader import REQUEST_FIELDS, load_marketing_requests
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]

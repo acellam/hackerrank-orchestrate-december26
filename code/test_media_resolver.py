@@ -2,8 +2,8 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from ad_catalog_accessor import load_ads_for_campaign
-from media_resolver import resolve_media_paths
+from data_access.ad_catalog_accessor import load_ads_for_campaign
+from data_access.media_resolver import resolve_media_paths
 
 
 REPOSITORY_ROOT = Path(__file__).resolve().parents[1]

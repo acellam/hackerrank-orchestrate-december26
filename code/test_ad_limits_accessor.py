@@ -5,7 +5,7 @@ from datetime import date
 from decimal import Decimal
 from pathlib import Path
 
-from ad_limits_accessor import load_ad_limits
+from data_access.ad_limits_accessor import load_ad_limits
 
 
 class AdLimitsAccessorTests(unittest.TestCase):

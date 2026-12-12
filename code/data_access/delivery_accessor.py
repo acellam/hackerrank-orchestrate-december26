@@ -10,7 +10,7 @@ from evidence.cutoff import is_on_or_before_cutoff, validate_as_of
 
 
 DEFAULT_DELIVERY_DB = (
-    Path(__file__).resolve().parents[1] / "dataset" / "delivery_report.sqlite"
+    Path(__file__).resolve().parents[2] / "dataset" / "delivery_report.sqlite"
 )
 
 

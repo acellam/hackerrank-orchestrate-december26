@@ -6,7 +6,7 @@ from pathlib import Path
 from typing import List, Optional, Union
 
 
-DEFAULT_SCOPES_DB = Path(__file__).resolve().parents[1] / "dataset" / "case_scopes.sqlite"
+DEFAULT_SCOPES_DB = Path(__file__).resolve().parents[2] / "dataset" / "case_scopes.sqlite"
 
 
 @dataclass(frozen=True)

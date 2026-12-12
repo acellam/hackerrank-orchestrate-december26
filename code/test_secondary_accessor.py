@@ -1,7 +1,7 @@
 import unittest
 from datetime import date
 
-from secondary_accessor import load_secondary_reports
+from data_access.secondary_accessor import load_secondary_reports
 
 
 class SecondaryAccessorTests(unittest.TestCase):

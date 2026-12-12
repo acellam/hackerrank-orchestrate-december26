@@ -9,7 +9,7 @@ from typing import List, Optional, Union
 from evidence.cutoff import is_on_or_before_cutoff, validate_as_of
 
 
-DEFAULT_AD_LIMITS_DB = Path(__file__).resolve().parents[1] / "dataset" / "ad_limits.sqlite"
+DEFAULT_AD_LIMITS_DB = Path(__file__).resolve().parents[2] / "dataset" / "ad_limits.sqlite"
 
 
 @dataclass(frozen=True)
