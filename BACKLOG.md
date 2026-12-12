@@ -92,7 +92,7 @@ remain outstanding.
 
 | # | Feature | Branch | Status |
 | --- | --- | --- | --- |
-| 6.1 | Evaluator harness: iterate scored cases and produce one verdict per `case_id` in [code/evaluation/evaluation.md](./code/evaluation/evaluation.md) | `feat/evaluator-harness` | todo |
+| 6.1 | Evaluator harness: iterate scored cases and produce one verdict per `case_id` in [code/evaluation/evaluation.md](./code/evaluation/evaluation.md) | `feat/evaluator-harness` | done |
 | 6.2 | Evidence checks: verify the agent retrieved the right brief and records from the correct scope and used only evidence available at `as_of` | `feat/eval-evidence-checks` | todo |
 | 6.3 | Reasoning checks: verify metric calculations, creative claims, and that proposed tests answer the client's question and address cost and timing when specified | `feat/eval-reasoning-checks` | todo |
 | 6.4 | Decision checks: verify the plan follows the objective and respects eligibility, budget, and the secondary limit | `feat/eval-decision-checks` | todo |
